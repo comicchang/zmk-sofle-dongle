@@ -27,7 +27,7 @@ layers:
   - O
   - {t: P, h: PASSWD}
   - {t: \, s: '|'}
-  - '&hypg'
+  - {t: '&globe_macro', h: '&hyper_macro'}
   - {t: A, h: '$$mdi:apple-keyboard-control$$'}
   - {t: S, h: '$$mdi:apple-keyboard-option$$'}
   - {t: D, h: LGUI}
