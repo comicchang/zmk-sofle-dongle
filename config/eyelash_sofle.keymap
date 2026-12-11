@@ -133,10 +133,10 @@
         hypg: hypg {
             compatible = "zmk,behavior-hold-tap";
             label = "HYPG";
-            #binding-cells = <0>;
+            #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <150>;
-            bindings = <&hyper_macro &globe_macro>;
+            bindings = <&hyper_macro>, <&globe_macro>;
         };
 
         mtap: mtap_media {
@@ -378,7 +378,7 @@
             bindings = <
 &kp ESC     &kp N1     &kp N2        &kp N3        &kp N4  &kp N5       &kp UP_ARROW     &kp N6     &kp N7     &kp N8     &kp N9           &kp N0      &kp BACKSPACE
 &kp TAB     &kp Q      &kp W         &kp E         &kp R   &lt 5 T      &kp DOWN_ARROW   &lt 5 Y    &kp U      &kp I      &kp O            &lt 4 P     &kp BACKSLASH
-&hypg       &mt LCTRL A &mt LALT S   &mt LGUI D    &lt 2 F &lt 1 G      &kp LEFT_ARROW   &lt 1 H    &lt 2 J    &mt LGUI K &mt LALT L       &mt LCTRL SEMI &lt 2 APOS
+&hypg 0 0   &mt LCTRL A &mt LALT S   &mt LGUI D    &lt 2 F &lt 1 G      &kp LEFT_ARROW   &lt 1 H    &lt 2 J    &mt LGUI K &mt LALT L       &mt LCTRL SEMI &lt 2 APOS
 &kp LSHFT   &kp Z      &kp X         &kp C         &lt 3 V &kp B        &kp RIGHT_ARROW  &kp N      &lt 3 M    &kp COMMA  &kp DOT          &kp FSLH    &lt 2 ENTER
 &mtap       &mt LCTRL ESC &mt LGUI ENTER &mt LALT SPACE &mo 6 &lt 1 SPACE &kp ENTER &lt 1 SPACE &lt 2 ENTER &kp ESC &kp RIGHT_SHIFT    &kp DELETE
             >;
