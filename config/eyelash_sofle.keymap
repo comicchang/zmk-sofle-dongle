@@ -299,6 +299,8 @@
             bindings = <&kp ASTERISK>, <&kp ASTERISK>, <&kp ASTERISK>;
             label = "PW3";
         };
+// OOXX_PASSWD_END
+
 
     };
 

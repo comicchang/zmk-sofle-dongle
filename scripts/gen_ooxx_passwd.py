@@ -72,11 +72,15 @@ def main() -> int:
     )
 
     keymap = KEYMAP.read_text(encoding="utf-8")
-    pattern = re.compile(r"(// OOXX_PASSWD_BEGIN[^\n]*\n).*?(?:// OOXX_PASSWD_END)", re.DOTALL)
-    if not pattern.search(keymap):
+    begin_marker = "// OOXX_PASSWD_BEGIN"
+    end_marker = "// OOXX_PASSWD_END"
+    b = keymap.find(begin_marker)
+    e = keymap.find(end_marker, b) if b != -1 else -1
+    if b == -1 or e == -1:
         print("keymap 中找不到 OOXX_PASSWD 标记块", file=sys.stderr)
         return 1
-    new = pattern.sub(lambda m: m.group(1) + block + "\n", keymap, count=1)
+    line_end = keymap.index("\n", b) + 1
+    new = keymap[:line_end] + block + "\n" + keymap[e:]
     KEYMAP.write_text(new, encoding="utf-8")
     print("已生成 PW1/PW2/PW3 宏绑定 (密码本身未打印)")
     return 0
