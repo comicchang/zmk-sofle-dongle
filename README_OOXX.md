@@ -57,3 +57,15 @@ docker run --rm -v "$PWD":/workspace -w /workspace \
 刷机顺序：接收器、左右半分别用线连电脑按背面复位孔进 U 盘模式拖 .uf2；
 跨角色/大版本更新后先刷 `settings_reset` 再刷正式固件并重新配对。
 本机未实刷验证，首次刷机前请保留原厂 .uf2 备份。
+
+## 上游 Rebase（2026-12，fork 分支 `rebase-upstream-2026-12`）
+
+- 核心已从 cormoran 过时 fork 分支重放到上游最新主干：`comicchang/zmk`
+  的 `v0.3-branch+dya`（含 DYA 全部补丁，基于 `zmkfirmware/zmk@603bc3c7`，
+  Zephyr 4.1）；本仓 `config/west.yml` 的 `zmk` 项目指向该 fork。
+- 板型按 HWMv2 改为 `nice_nano//zmk`（见 `build.yaml`）；CI workflow 固定到
+  同一上游 SHA。模块升级：dongle-display→`main`、ble-management→`main`、
+  runtime-input-processor→`zmk-v0.4.0.0`，其余保持作者引脚。
+- 仓库归属：本配置仓是 `a741725193/zmk-sofle-dongle` 的 fork
+  （`comicchang/zmk-sofle-dongle`），个人配列在 `rebase-upstream-2026-12`
+  分支；`ooxx` 分支是 rebase 前的旧核心版本备份。
