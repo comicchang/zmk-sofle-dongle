@@ -4,6 +4,8 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: cormoran
       url-base: https://github.com/cormoran
+    - name: comicchang
+      url-base: https://github.com/comicchang
     - name: gpeye
       url-base: https://github.com/GPeye
     - name: tokyo2006
@@ -15,7 +17,7 @@ manifest:
       remote: gpeye
       revision: main
     - name: zmk
-      remote: cormoran
+      remote: comicchang
       revision: v0.3-branch+dya
       import: app/west.yml
     - name: zmk-behavior-runtime-sensor-rotate
