@@ -123,13 +123,20 @@
             label = "HYPER";
         };
 
+        globe_macro: globe_macro {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp GLOBE>;
+            label = "GLOBE_MACRO";
+        };
+
         hypg: hypg {
             compatible = "zmk,behavior-hold-tap";
             label = "HYPG";
             #binding-cells = <0>;
             flavor = "balanced";
             tapping-term-ms = <150>;
-            bindings = <&hyper_macro>, <&kp GLOBE>;
+            bindings = <&hyper_macro &globe_macro>;
         };
 
         mtap: mtap_media {
