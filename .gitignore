@@ -4,3 +4,5 @@ modules/
 tools/
 .west/
 AGENTS.md
+# ooxx local secrets (never commit real passwords)
+config/ooxx_secrets.h

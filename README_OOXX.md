@@ -1,0 +1,59 @@
+# ooxx 融合 keymap — Eyelash Sofle Dongle 版
+
+硬件：淘宝睫毛家 Eyelash Sofle「带旋钮摇杆屏幕接收器版本」（Dongle 版，
+`a741725193/zmk-sofle-dongle`，nRF52840 接收器作 Central）。
+不是纯蓝牙双模版（`zmk-sofle`），也不是原版有线 Sofle（QMK），
+本固件是 ZMK，配置文件只改 `config/eyelash_sofle.keymap`，
+原厂备份在 `config/eyelash_sofle.keymap.stock`。
+
+## 层与入口
+
+| 层 | 入口 | 内容 |
+|---|---|---|
+| BASE (0) | 默认 | Corne ooxx 主层移植到 64 键位：HRM `A/S/D/K/L/;`、Caps 位 Globe/Hyper、`T/Y` 长按 CMDSYM、`P` 长按 PASSWD、`V/M` 长按 MOUSE、`F/J` 长按 SYM、`G/H` 长按 SPACEFN |
+| SPACEFN (1) | `G/H`/Space 拇指长按 (250ms) | F1–F12、HJKL 方向键、Home/End/PgUp/PgDn |
+| SYM (2) | `F/J`/`'`/Enter 长按 | 符号层 (Corne SYM)；25 位 (`\` 物理位) 长按进 PASSWD |
+| MOUSE (3) | `V/M` 长按 | 鼠标键/滚轮/移动 + 媒体/亮度；摇杆变鼠标移动、摇杆按下左键；25 位长按进 PASSWD |
+| PASSWD (4) | `P` 长按或 SYM/MOUSE 25 位长按 | PW1/PW2/PW3 密码宏 (左上排) + 其余 CLR (连打 20 下退格)；拇指位禁用防误触。真实密码见下 |
+| CMDSYM (5) | `T/Y` 长按 | 顶排数字 = Cmd+1..0 |
+| SYS (6) | 左拇指 56 位 `&mo` | 原厂接收器层：BT_SEL 0–4/BT_CLR、OUT_USB/OUT_BLE、sys_reset、bootloader、soft_off |
+
+全局：`&mt`/`&lt` tapping-term 250ms、quick-tap 200ms（Q1 Max ooxx 的
+F/J/Space 250ms 手感）；Combos 30ms：`QW=- ER=_ UI=\` OP=| IO=\ TY=~ JK=ESC`
+（另有原厂 `Q+S+Z` 连按关机 soft_off）。
+
+## Sofle 特色硬件映射
+
+- **5 向摇杆**（中列位置 6/19/32/45 + 按下 58）：BASE 方向键 + Enter；
+  MOUSE/SYS 层为鼠标移动，按下为左键（沿用原厂 layer1/2 的角色）。
+- **左半旋钮**（EC11）：BASE 音量；SPACEFN/SYM/MOUSE/CMDSYM 层为
+  上一首/下一首（Q1 Max ooxx 旋钮分层映射）；PASSWD 层无动作。
+- **MTAP 多击媒体**（左拇指 52 位，源 Q1 Max 右上角多击 Mute）：
+  单击播放/暂停、双击下一首、三击上一首（窗口 400ms）。
+- **屏幕**：左右 nice!view + Dongle OLED 不变，层名显示为上表名称。
+
+## 已知偏差（ZMK 无对应机制）
+
+- QMK 的 CK_TESC「Shift+按=~」无法移植，ESC 位为普通 ESC，`~` 用 TY combo / SYM 层。
+- MOUSE 层 MCt/LPd 无原生 consumer 码，用宏模拟 Ctrl+↑ / Ctrl+Cmd+↓。
+- 密码宏默认占位 `***`。填真实密码：复制 `config/ooxx_secrets.h.example`
+  为 `config/ooxx_secrets.h`（已 gitignore，勿提交），运行
+  `python3 scripts/gen_ooxx_passwd.py` 后重新编译。
+
+## 编译与刷机
+
+优先 GitHub Actions（仓库 `.github/workflows/build.yml` 调用官方
+`build-user-config.yml`，产物含 central_dongle / peripheral_left /
+peripheral_right / settings_reset 的 .uf2）。
+
+本地 Docker 等效命令（在仓库根目录）：
+
+```bash
+docker run --rm -v "$PWD":/workspace -w /workspace \
+  zmkfirmware/zmk-build-arm:stable \
+  bash -c "west init -l config && west update && west build -p auto -b nice_nano_v2 -- -DSHIELD='eyelash_sofle_peripheral_left nice_view' -DZMK_CONFIG=$PWD/config"
+```
+
+刷机顺序：接收器、左右半分别用线连电脑按背面复位孔进 U 盘模式拖 .uf2；
+跨角色/大版本更新后先刷 `settings_reset` 再刷正式固件并重新配对。
+本机未实刷验证，首次刷机前请保留原厂 .uf2 备份。
