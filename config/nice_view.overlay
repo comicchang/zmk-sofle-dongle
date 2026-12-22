@@ -1,0 +1,8 @@
+/*
+ * Disable ZMK pre-v0.4 serial VCOM inversion (PR #3294, 33ms / ~15Hz) on nice!view:
+ * 15Hz VCOM toggling causes visible low-frequency flicker on the minimal blank screen.
+ * Restores stock ZMK v0.3 zero-flicker behavior and avoids 30Hz SPI wakeups.
+ */
+&nice_view {
+    /delete-property/ serial-vcom-inversion;
+};

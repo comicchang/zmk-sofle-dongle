@@ -14,3 +14,15 @@ if(CONFIG_EYELASH_DEBOUNCE_ADJUST)
     target_link_options(app PRIVATE "-Wl,--wrap=zmk_debounce_update")
   endif()
 endif()
+
+if(CONFIG_EYELASH_PERIPHERAL_MINIMAL_SCREEN)
+  target_sources(app PRIVATE
+    src/display/eyelash_peripheral_minimal.c
+  )
+endif()
+
+if(CONFIG_ZMK_DONGLE_DISPLAY_MODIFIERS AND CONFIG_ZMK_DONGLE_DISPLAY_MAC_MODIFIERS)
+  target_sources(app PRIVATE
+    src/display/eyelash_dongle_modifiers_order.c
+  )
+endif()
