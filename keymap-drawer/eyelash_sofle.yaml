@@ -36,7 +36,7 @@ layers:
   - $$mdi:arrow-left-bold$$
   - {t: H, h: SPACEFN}
   - {t: J, h: SYM}
-  - {t: K, h: LGUI}
+  - {t: K, h: RGUI}
   - {t: L, h: '$$mdi:apple-keyboard-option$$'}
   - {t: ;, h: '$$mdi:apple-keyboard-control$$', s: ':'}
   - {t: ., h: SYM}
@@ -444,8 +444,8 @@ layers:
   - $$mdi:progress-download$$
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
+  - '&deb_dec'
+  - '&deb_inc'
   - {t: '$$mdi:transfer$$', type: trans}
   - {type: held}
   - {t: '$$mdi:transfer$$', type: trans}
