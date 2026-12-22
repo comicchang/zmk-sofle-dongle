@@ -205,12 +205,22 @@
             bindings = <&hyper_macro>, <&globe_macro>;
         };
 
+        /* 20ms 脉冲保底: 避免 ZMK behavior_tap_dance 定时触发时 0ms press+release 导致 macOS/BLE 丢媒体键 */
+        mtap_kp: mtap_kp {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            wait-ms = <0>;
+            tap-ms = <20>;
+            bindings = <&macro_param_1to1>, <&kp MACRO_PLACEHOLDER>;
+            label = "MTAP_KP";
+        };
+
         mtap: mtap_media {
             compatible = "zmk,behavior-tap-dance";
             label = "MTAP";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp C_PP>, <&kp C_NEXT>, <&kp C_PREV>;
+            bindings = <&mtap_kp C_PP>, <&mtap_kp C_NEXT>, <&mtap_kp C_PREV>;
         };
 
         clr: clr {
@@ -409,10 +419,10 @@
             display-name = "PASSWD";
         };
 
-        /* SYS: 硬件维护层 (Tri-Layer: SPACEFN+SYM); BT_CLR 在 0位(11), 反射键 ESC(0)/BSPC(12) 留 &none; 其余 &none */
+        /* SYS: 硬件维护层 (Tri-Layer: SPACEFN+SYM); 仅暴露有效 4 槽 BT_SEL 0..3 (MAX_PAIRED 6 - 2 peripherals); BT_CLR 在 0位(11) */
         sys_layer {
             bindings = <
-&none       &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &none       &none      &none      &none      &none            &bt BT_CLR  &none
+&none       &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &none        &none       &none      &none      &none      &none            &bt BT_CLR  &none
 &none       &none      &none         &none         &none   &none        &none            &none      &none      &none      &none            &none       &sys_reset
 &none       &out OUT_USB &out OUT_BLE &none        &none   &none        &none            &none      &none      &none      &none            &none       &bootloader
 &none       &none      &none         &none         &none   &none        &none            &none      &none      &none      &none            &none       &soft_off

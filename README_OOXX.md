@@ -15,7 +15,7 @@
 | SYM (2) | `G/H`/`'`/Enter 长按 | 符号层（`QWERTY`=`\` 1..0 =`、`ASDF`=`!@#$%^&*()-`、`ZXCV`=`~|{[+_]};'\`）；`'` 位 (38) 长按进 PASSWD |
 | MOUSE (3) | `C/M` 长按 | 鼠标键/滚轮/移动 + 媒体/亮度（`5/T`=`RGB_BRD/RGB_BRI`）；摇杆变鼠标移动、摇杆按下与双侧 Space 为左键；`'` 位 (38) 长按进 PASSWD |
 | PASSWD (4) | SYM/MOUSE `'` 位 (38) 长按 | PW1/PW2/PW3 密码宏（数字 `2/3/4`，对齐 Q1 Max/ErgoDone）+ 其余 CLR (连打 20 下退格)；摇杆与拇指位禁用防误触 |
-| SYS (5) | Tri-Layer（同时按住 SPACEFN + SYM，停顿 >150ms 后按住） | 硬件维护层：左 `1..5`=`BT_SEL 0..4`、`A/S`=`OUT_USB/BLE`、底行 `53/54`=`Debounce -/+`；右 `0(11)`=`BT_CLR`、外侧列 `25/38/51`=`sys_reset/bootloader/soft_off`（反射键 `ESC/BSPC` 与其余键均为 `&none` 防误触） |
+| SYS (5) | Tri-Layer（同时按住 SPACEFN + SYM，停顿 >150ms 后按住） | 硬件维护层：左 `1..4`=`BT_SEL 0..3`、`A/S`=`OUT_USB/BLE`、底行 `53/54`=`Debounce -/+`；右 `0(11)`=`BT_CLR`、外侧列 `25/38/51`=`sys_reset/bootloader/soft_off`（反射键 `ESC/BSPC` 与其余键均为 `&none` 防误触） |
 
 全局防误触策略（同步 Q1 Max ooxx 2026-12 优先降低误触方案）：
 - `&mt` / `&lt` 统一 `flavor = "tap-preferred"`、`tapping-term-ms = 250ms`、`quick-tap-ms = 200ms`、`require-prior-idle-ms = 150ms`（等价 QMK Flow Tap 150ms，连续打字直接判 Tap）。
@@ -30,7 +30,7 @@
 - **左半旋钮**（EC11）：BASE 音量；SPACEFN/SYM/MOUSE 层为
   上一首/下一首（Q1 Max ooxx 旋钮分层映射）；PASSWD 层无动作。
 - **MTAP 多击媒体**（位置 52 = 左手 EC11 旋钮按下，源 Q1 Max 右上角多击 Mute）：
-  单击播放/暂停、双击下一首、三击上一首（窗口 300ms）。
+  单击播放/暂停、双击下一首、三击上一首（窗口 300ms，经 `mtap_kp` 保证 20ms 脉冲防丢触发）。
 - **屏幕**：Dongle OLED（`width=128`, `segment-offset=2`, `MAC_MODIFIERS=y`, 顺序重排为 `⇧ ⌃ ⌥ ⌘`）显示 Bongo Cat / 当前层名 / 三方电量 / 输出通道 / 修饰键；左右半 nice!view 仅保留顶部本半电量与连接图标，主体留空，并通过 `config/nice_view.overlay` 关闭 33ms 串口 VCOM 翻转消除低频闪烁。
 
 ## 已知偏差（ZMK 无对应机制）
