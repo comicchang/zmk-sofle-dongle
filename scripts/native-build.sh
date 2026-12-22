@@ -15,6 +15,9 @@ if [ ! -d "$WS/.west" ]; then
     mkdir -p "$WS/config"
     cp -R "$ROOT/config/"* "$WS/config/"
     (cd "$WS" && west init -l "$WS/config" > "$ROOT/build/native-init.log" 2>&1) || { echo "west init FAILED"; exit 9; }
+else
+    mkdir -p "$WS/config"
+    cp -R "$ROOT/config/"* "$WS/config/"
 fi
 cd "$WS" || exit 9
 west update > "$ROOT/build/native-update.log" 2>&1 || { echo "west update FAILED"; tail -20 "$ROOT/build/native-update.log"; exit 9; }

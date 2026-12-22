@@ -34,11 +34,11 @@ manifest:
       revision: main
     - name: zmk-module-runtime-input-processor
       remote: cormoran
-      revision: zmk-v0.4.0.0
-    # DYA Studio runtime combo / macro / tap-dance support
+      revision: main
+    # DYA Studio runtime combo / macro / tap-dance support (Zephyr 4.1 / ZMK pre-v0.4)
     - name: zmk-feature-custom-settings
-      url: https://github.com/a741725193/zmk-feature-custom-settings
-      revision: zmk-v0.3-compat
+      remote: cormoran
+      revision: main
     - name: zmk-feature-runtime-combo
       remote: cormoran
       revision: main

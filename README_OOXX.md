@@ -16,11 +16,14 @@
 | MOUSE (3) | `V/M` 长按 | 鼠标键/滚轮/移动 + 媒体/亮度；摇杆变鼠标移动、摇杆按下左键；25 位长按进 PASSWD |
 | PASSWD (4) | `P` 长按或 SYM/MOUSE 25 位长按 | PW1/PW2/PW3 密码宏 (左上排) + 其余 CLR (连打 20 下退格)；拇指位禁用防误触。真实密码见下 |
 | CMDSYM (5) | `T/Y` 长按 | 顶排数字 = Cmd+1..0 |
-| SYS (6) | 左拇指 56 位 `&mo` | 原厂接收器层：BT_SEL 0–4/BT_CLR、OUT_USB/OUT_BLE、sys_reset、bootloader、soft_off |
+| SYS (6) | 左拇指 56 位 `&mo` | 原厂接收器层：BT_SEL 0–4/BT_CLR、OUT_USB/OUT_BLE、sys_reset、bootloader、soft_off；底行位 53/54 为运行时防抖 `Debounce -/+`（1–20ms，默认 6ms，同步左右半） |
 
-全局：`&mt`/`&lt` tapping-term 250ms、quick-tap 200ms（Q1 Max ooxx 的
-F/J/Space 250ms 手感）；Combos 30ms：`QW=- ER=_ UI=\` OP=| IO=\ TY=~ JK=ESC`
-（另有原厂 `Q+S+Z` 连按关机 soft_off）。
+全局防误触策略（同步 Q1 Max ooxx 2026-12 优先降低误触方案）：
+- `&mt` / `&lt` 统一 `flavor = "tap-preferred"`、`tapping-term-ms = 250ms`、`quick-tap-ms = 200ms`、`require-prior-idle-ms = 150ms`（等价 QMK Flow Tap 150ms，连续打字直接判 Tap）。
+- 6 个 Home Row Mods（左手 `hml`：`A/S/D`，右手 `hmr`：`K/L/;` 对应 `RGUI/RALT/RCTRL`）启用 `hold-trigger-key-positions` + `hold-trigger-on-release` 对侧手过滤（等价 QMK 限定 HRM 的 Chordal Hold，同手滚键强制判 Tap）；所有 `&lt` 层键放行同手组合。
+- 高风险入口 per-key 阈值对齐 Q1 Max：`'`（`lt_sym_qt`）= 350ms、PASSWD 入口（`P` 及 SYM/MOUSE 25 位 `lt_pwd`）= 400ms；Caps（`hypg`）= `tap-preferred` 150ms。
+- 运行时动态防抖（上游 `a741725193/zmk-sofle-dongle@16671cc`）：`SYS` 层 53/54 位或 DYA Studio (`https://studio.dya.cormoran.works/`) 可实时调 1–20ms（默认 6ms，掉电保存并双半同步）。
+- Combos 30ms：`QW=- ER=_ UI=\` OP=| IO=\ TY=~ JK=ESC`（另有原厂 `Q+S+Z` 连按关机 soft_off）。
 
 ## Sofle 特色硬件映射
 
@@ -58,14 +61,10 @@ docker run --rm -v "$PWD":/workspace -w /workspace \
 跨角色/大版本更新后先刷 `settings_reset` 再刷正式固件并重新配对。
 本机未实刷验证，首次刷机前请保留原厂 .uf2 备份。
 
-## 上游 Rebase（2026-12，fork 分支 `rebase-upstream-2026-12`）
+## 上游 Rebase 与基线同步（2026-12，fork 分支 `rebase-upstream-2026-12`）
 
-- 核心已从 cormoran 过时 fork 分支重放到上游最新主干：`comicchang/zmk`
-  的 `v0.3-branch+dya`（含 DYA 全部补丁，基于 `zmkfirmware/zmk@603bc3c7`，
-  Zephyr 4.1）；本仓 `config/west.yml` 的 `zmk` 项目指向该 fork。
-- 板型按 HWMv2 改为 `nice_nano//zmk`（见 `build.yaml`）；CI workflow 固定到
-  同一上游 SHA。模块升级：dongle-display→`main`、ble-management→`main`、
-  runtime-input-processor→`zmk-v0.4.0.0`，其余保持作者引脚。
-- 仓库归属：本配置仓是 `a741725193/zmk-sofle-dongle` 的 fork
-  （`comicchang/zmk-sofle-dongle`），个人配列在 `rebase-upstream-2026-12`
-  分支；`ooxx` 分支是 rebase 前的旧核心版本备份。
+- 核心：`comicchang/zmk` 的 `v0.3-branch+dya`（含 DYA 全部补丁，基于 `zmkfirmware/zmk@603bc3c7`，Zephyr 4.1 pre-v0.4，上游主干最新）。
+- 硬件配置上游：已合入 `a741725193/zmk-sofle-dongle@16671cc`（新增运行时动态防抖 `EYELASH_DEBOUNCE_ADJUST`）。
+- 板型按 HWMv2 改为 `nice_nano//zmk`（见 `build.yaml`）；CI workflow 固定到同一上游 SHA。
+- 模块基线（`config/west.yml`）：`zmk-feature-custom-settings` 由旧 `zmk-v0.3-compat` 升至 `cormoran/main`，`zmk-module-runtime-input-processor` 升至 `cormoran/main`，`dongle-display` / `ble-management` / 其余 DYA 模块均为 `main`。
+- 仓库归属：本配置仓是 `a741725193/zmk-sofle-dongle` 的 fork（`comicchang/zmk-sofle-dongle`），个人配列在 `rebase-upstream-2026-12` 分支；`ooxx` 分支是 rebase 前的旧核心版本备份。
